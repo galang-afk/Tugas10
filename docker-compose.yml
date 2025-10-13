@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    container_name: php_web
+    ports:
+      - "${WEB_PORT}:80"
+    volumes:
+      - ./src:/var/www/html
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: ${MYSQL_HOST}
+      PMA_PORT: ${MYSQL_PORT}
+      PMA_USER: ${MYSQL_USER}
+      PMA_PASSWORD: ${MYSQL_PASSWORD}
+      PMA_SSL: ${MYSQL_SSL}
+      PMA_SSL_CA: ${MYSQL_SSL_CA}
+    ports:
+      - "${PHPMYADMIN_PORT}:80"
+    volumes:
+      - ./ca.pem:/etc/phpmyadmin/ca.pem:ro

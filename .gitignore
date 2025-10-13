@@ -1,0 +1,17 @@
+# Sensitive files
+.env
+*.pem
+
+# IDE/Editor
+.vscode/
+*.code-workspace
+
+# Docker
+*.log
+*.pid
+*.tmp
+
+# Node/Composer cache
+node_modules/
+vendor/
+.env
